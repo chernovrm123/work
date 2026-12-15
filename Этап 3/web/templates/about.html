@@ -1,0 +1,9 @@
+{{define "title"}}О проекте{{end}}
+
+{{define "content"}}
+<h1>О проекте</h1>
+<p>Это учебный проект: учёт личных трат на Go. Сервер написан на стандартной библиотеке
+(<code>net/http</code>, <code>html/template</code>, <code>database/sql</code>) без веб-фреймворков.</p>
+<p>Траты хранятся в базе данных SQLite (файл <code>expenses.db</code>) и сохраняются
+между перезапусками сервера.</p>
+{{end}}
