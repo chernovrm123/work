@@ -1,0 +1,45 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{block "title" .Data}}Учёт трат{{end}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">Учёт трат</a>
+    <nav>
+      {{if .User}}
+      <a href="/expenses">Траты</a>
+      <a href="/expenses/new">Добавить</a>
+      <a href="/stats">Статистика</a>
+      {{end}}
+      <a href="/about">О проекте</a>
+    </nav>
+    <div class="account">
+      {{if .User}}
+      <span class="user">{{.User.Email}}</span>
+      <form class="inline" method="POST" action="/logout">
+        <button type="submit">Выйти</button>
+      </form>
+      {{else}}
+      <a href="/login">Вход</a>
+      <a href="/register">Регистрация</a>
+      {{end}}
+    </div>
+  </header>
+
+  <main>
+    {{block "content" .Data}}{{end}}
+  </main>
+
+  <footer>
+    Учебный проект на Go
+  </footer>
+  <script src="/static/validation-ru.js"></script>
+  <script src="/static/datepicker.js"></script>
+  {{block "scripts" .Data}}{{end}}
+</body>
+</html>
+{{end}}

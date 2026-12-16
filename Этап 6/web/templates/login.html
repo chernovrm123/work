@@ -1,0 +1,23 @@
+{{define "title"}}Вход{{end}}
+
+{{define "content"}}
+<h1>Вход</h1>
+
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+
+<form method="POST" action="/login">
+  <label>
+    Email
+    <input type="email" name="email" value="{{.Email}}" autocomplete="username" required autofocus>
+  </label>
+
+  <label>
+    Пароль
+    <input type="password" name="password" autocomplete="current-password" required>
+  </label>
+
+  <button type="submit">Войти</button>
+</form>
+
+<p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+{{end}}

@@ -1,0 +1,73 @@
+{{define "title"}}Список трат{{end}}
+
+{{define "content"}}
+<h1>Список трат</h1>
+
+<form class="filter" method="GET" action="/expenses">
+  <label>
+    Категория
+    <select name="category">
+      <option value="">Все</option>
+      {{range .Categories}}
+      <option value="{{.ID}}"{{if eq .ID $.Filter.CategoryID}} selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+  </label>
+  <label>
+    С
+    <input type="date" name="from" value="{{.Filter.From}}">
+  </label>
+  <label>
+    По
+    <input type="date" name="to" value="{{.Filter.To}}">
+  </label>
+  <button type="submit">Применить</button>
+  <a href="/expenses">Сбросить</a>
+</form>
+
+{{if .Warning}}<p class="error">{{.Warning}}</p>{{end}}
+
+{{if .Expenses}}
+<table>
+  <thead>
+    <tr>
+      <th>Дата</th>
+      <th>Описание</th>
+      <th>Категория</th>
+      <th class="num">Сумма, ₽</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Expenses}}
+    <tr>
+      <td>{{.Date.Format "02.01.2006"}}</td>
+      <td>{{.Description}}</td>
+      <td>{{if .CategoryName}}{{.CategoryName}}{{else}}—{{end}}</td>
+      <td class="num">{{printf "%.2f" .Amount}}</td>
+      <td>
+        <a href="/expenses/{{.ID}}/edit">Изменить</a>
+        <form class="inline" method="POST" action="/expenses/{{.ID}}/delete"
+              onsubmit="return confirm('Удалить трату?');">
+          <button type="submit">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3">Итого{{if .Filtered}} (по фильтру){{end}}</td>
+      <td class="num">{{printf "%.2f" .Total}}</td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+{{else if .Filtered}}
+<p>По выбранным условиям трат не найдено. <a href="/expenses">Сбросить фильтры</a></p>
+{{else}}
+<p>Трат пока нет. <a href="/expenses/new">Добавить первую</a></p>
+{{end}}
+
+<p><a href="/expenses/new">+ Добавить трату</a></p>
+{{end}}
