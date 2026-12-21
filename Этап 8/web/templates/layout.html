@@ -1,0 +1,48 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{block "title" .Data}}Учёт трат{{end}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/">Учёт трат</a>
+      <nav>
+        {{if .User}}
+        <a href="/expenses"{{if eq .Path "/expenses"}} aria-current="page"{{end}}>Траты</a>
+        <a href="/expenses/new"{{if eq .Path "/expenses/new"}} aria-current="page"{{end}}>Добавить</a>
+        <a href="/stats"{{if eq .Path "/stats"}} aria-current="page"{{end}}>Статистика</a>
+        <a href="/expenses/export.csv">Экспорт CSV</a>
+        {{end}}
+        <a href="/about"{{if eq .Path "/about"}} aria-current="page"{{end}}>О проекте</a>
+      </nav>
+      <div class="account">
+        {{if .User}}
+        <span class="user">{{.User.Email}}</span>
+        <form class="inline" method="POST" action="/logout">
+          <button type="submit">Выйти</button>
+        </form>
+        {{else}}
+        <a href="/login"{{if eq .Path "/login"}} aria-current="page"{{end}}>Вход</a>
+        <a href="/register"{{if eq .Path "/register"}} aria-current="page"{{end}}>Регистрация</a>
+        {{end}}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {{block "content" .Data}}{{end}}
+  </main>
+
+  <footer>
+    Учебный проект на Go
+  </footer>
+  <script src="/static/validation-ru.js"></script>
+  <script src="/static/datepicker.js"></script>
+  {{block "scripts" .Data}}{{end}}
+</body>
+</html>
+{{end}}

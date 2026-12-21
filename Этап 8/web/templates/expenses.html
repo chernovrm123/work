@@ -1,0 +1,81 @@
+{{define "title"}}Список трат{{end}}
+
+{{define "content"}}
+<div class="page-head">
+  <h1>Список трат</h1>
+  <div class="toolbar">
+    <a class="button" href="{{.ExportURL}}">{{if .Filtered}}Скачать CSV (по фильтру){{else}}Скачать CSV{{end}}</a>
+    <a class="button primary" href="/expenses/new">+ Добавить трату</a>
+  </div>
+</div>
+
+<form class="filter card" method="GET" action="/expenses">
+  <label>
+    Категория
+    <select name="category">
+      <option value="">Все</option>
+      {{range .Categories}}
+      <option value="{{.ID}}"{{if eq .ID $.Filter.CategoryID}} selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+  </label>
+  <label>
+    С
+    <input type="date" name="from" value="{{.Filter.From}}">
+  </label>
+  <label>
+    По
+    <input type="date" name="to" value="{{.Filter.To}}">
+  </label>
+  <div class="filter-actions">
+    <button type="submit" class="primary">Применить</button>
+    <a class="button" href="/expenses">Сбросить</a>
+  </div>
+</form>
+
+{{if .Warning}}<p class="error">{{.Warning}}</p>{{end}}
+
+{{if .Expenses}}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Дата</th>
+        <th>Описание</th>
+        <th>Категория</th>
+        <th class="num">Сумма, ₽</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Expenses}}
+      <tr>
+        <td class="nowrap">{{.Date.Format "02.01.2006"}}</td>
+        <td>{{.Description}}</td>
+        <td>{{if .CategoryName}}{{.CategoryName}}{{else}}—{{end}}</td>
+        <td class="num nowrap">{{printf "%.2f" .Amount}}</td>
+        <td class="actions">
+          <a href="/expenses/{{.ID}}/edit">Изменить</a>
+          <form class="inline" method="POST" action="/expenses/{{.ID}}/delete"
+                onsubmit="return confirm('Удалить трату?');">
+            <button type="submit" class="danger">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">Итого{{if .Filtered}} (по фильтру){{end}}</td>
+        <td class="num nowrap">{{printf "%.2f" .Total}}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+{{else if .Filtered}}
+<p class="empty">По выбранным условиям трат не найдено. <a href="/expenses">Сбросить фильтры</a></p>
+{{else}}
+<p class="empty">Трат пока нет. <a href="/expenses/new">Добавить первую</a></p>
+{{end}}
+{{end}}

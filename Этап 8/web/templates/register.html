@@ -1,0 +1,30 @@
+{{define "title"}}Регистрация{{end}}
+
+{{define "content"}}
+<h1>Регистрация</h1>
+
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+
+<form class="card" method="POST" action="/register">
+  <label>
+    Email
+    <input type="email" name="email" value="{{.Email}}" autocomplete="username" required autofocus>
+  </label>
+
+  <label>
+    Пароль (не менее 8 символов)
+    <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+  </label>
+
+  <label>
+    Повторите пароль
+    <input type="password" name="password_confirm" minlength="8" autocomplete="new-password" required>
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="primary">Зарегистрироваться</button>
+  </div>
+</form>
+
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+{{end}}

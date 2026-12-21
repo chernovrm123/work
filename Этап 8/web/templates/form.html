@@ -1,0 +1,43 @@
+{{define "title"}}{{.Title}}{{end}}
+
+{{define "content"}}
+<h1>{{.Title}}</h1>
+
+{{if .Errors}}<p class="error">Исправьте ошибки в форме.</p>{{end}}
+
+<form class="card" method="POST" action="{{.Action}}">
+  <label>
+    Сумма, ₽
+    <input type="text" name="amount" inputmode="decimal" value="{{.Amount}}" placeholder="250 или 99,90" required>
+    {{with .Errors.amount}}<span class="field-error">{{.}}</span>{{end}}
+  </label>
+
+  <label>
+    Описание
+    <input type="text" name="description" value="{{.Description}}" placeholder="Например, продукты" maxlength="200" required>
+    {{with .Errors.description}}<span class="field-error">{{.}}</span>{{end}}
+  </label>
+
+  <label>
+    Категория
+    <select name="category" required>
+      <option value="">— выберите —</option>
+      {{range .Categories}}
+      <option value="{{.ID}}"{{if eq .ID $.CategoryID}} selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+    {{with .Errors.category}}<span class="field-error">{{.}}</span>{{end}}
+  </label>
+
+  <label>
+    Дата
+    <input type="date" name="date" value="{{.Date}}" required>
+    {{with .Errors.date}}<span class="field-error">{{.}}</span>{{end}}
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="primary">{{.Button}}</button>
+    <a class="button" href="/expenses">Отмена</a>
+  </div>
+</form>
+{{end}}
