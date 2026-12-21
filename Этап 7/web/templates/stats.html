@@ -1,0 +1,48 @@
+{{define "title"}}Статистика{{end}}
+
+{{define "content"}}
+<h1>Статистика</h1>
+
+<section>
+  <h2>Траты по категориям</h2>
+  <form id="cat-form" class="filter">
+    <label>
+      С
+      <input type="date" name="from">
+    </label>
+    <label>
+      По
+      <input type="date" name="to">
+    </label>
+    <button type="submit">Показать</button>
+    <button type="button" id="cat-reset">Весь период</button>
+  </form>
+  <p id="cat-status" class="status">Загрузка…</p>
+  <div id="cat-box" class="chart-box" hidden>
+    <canvas id="cat-chart"></canvas>
+  </div>
+</section>
+
+<section>
+  <h2>Траты по месяцам</h2>
+  <form id="month-form" class="filter">
+    <label>
+      Год
+      <select name="year" id="year-select">
+        {{range .Years}}
+        <option value="{{.}}"{{if eq . $.Year}} selected{{end}}>{{.}}</option>
+        {{end}}
+      </select>
+    </label>
+  </form>
+  <p id="month-status" class="status">Загрузка…</p>
+  <div id="month-box" class="chart-box" hidden>
+    <canvas id="month-chart"></canvas>
+  </div>
+</section>
+{{end}}
+
+{{define "scripts"}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+<script src="/static/stats.js"></script>
+{{end}}
